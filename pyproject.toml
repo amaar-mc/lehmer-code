@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lehmer-code"
+version = "0.1.0"
+description = "The Lehmer code and the factorial number system for ranking and unranking permutations in pure Python."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Amaar Chughtai" }]
+keywords = [
+  "combinatorics",
+  "lehmer-code",
+  "factorial-number-system",
+  "factoradic",
+  "permutation-rank",
+  "enumeration",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Education",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.4", "mypy>=1.10", "hypothesis>=6"]
+
+[project.scripts]
+lehmer-code = "lehmer_code.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/amaar-mc/lehmer-code"
+Repository = "https://github.com/amaar-mc/lehmer-code"
+Issues = "https://github.com/amaar-mc/lehmer-code/issues"
+Changelog = "https://github.com/amaar-mc/lehmer-code/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lehmer_code"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
